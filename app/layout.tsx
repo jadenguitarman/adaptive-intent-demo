@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SignalDockPageView } from "../components/SignalDockPageView";
 
 export const metadata: Metadata = {
   title: "Adaptive Intent, made visible",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><SignalDockPageView />{children}</body></html>;
 }

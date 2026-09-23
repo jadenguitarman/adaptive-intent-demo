@@ -2,90 +2,80 @@
 
 ## 1. Purpose
 
-Create a reproducible technical companion for an article explaining when engagement-derived document representations can complement ordinary semantic query understanding.
+Create a reproducible visual companion for a heavily documented article explaining when engagement-derived document representations can complement ordinary semantic query understanding.
 
-The demo must answer one reader question: “How can a site learn that a familiar phrase means something specific in this catalog, and what happens when it does not have enough evidence?”
+The demo answers one question: “How can a site learn that a familiar phrase means something specific in this catalog, and what happens when it does not have enough evidence?”
 
-## 2. Goals
+## 2. Product direction
 
-- Make the difference between general language meaning and site-specific behavioral meaning visible.
-- Show standard ranking and adaptive ranking side by side for ambiguous queries.
-- Show the evidence behind the adaptive representation.
-- Show a clear fallback for insufficient evidence.
-- Keep the demo deployable to Vercel without credentials or runtime services.
-- Preserve enough technical detail for a developer to inspect the calculation.
+The article carries the explanation. The rendered demo is a clean, simple demonstration surface only. It must not repeat the article’s introduction, thesis, methodology, limitations prose, taglines, or marketing copy.
 
-## 3. Non-goals
+## 3. Required surface
 
-- Reimplementing Algolia NeuralSearch or Adaptive Intent.
-- Claiming that the synthetic ranking demonstrates product lift.
-- Establishing production eligibility thresholds, weights, batch cadence, or storage behavior.
-- Building an analytics ingestion pipeline or live customer-data adapter.
+The root route `/` contains only:
 
-## 4. User experience
+- A compact wordmark and non-dominant `Synthetic fixtures` caveat.
+- A keyboard-accessible query selector.
+- A concise `Adaptive path` or `Standard fallback` state.
+- Standard and adaptive ranking panels with rank movement.
+- An expandable evidence panel with event counts, document counts, signal weights, and fallback status.
 
-The root route `/` is an article-shaped page with:
+The selected query remains shareable through `?query=shiraz`. The default comparison is server-rendered so the ranking remains useful without JavaScript, while the selector and disclosure are unavailable without JavaScript.
 
-- A concise editorial introduction and “what this demonstrates” note.
-- A query picker containing several ambiguous queries and one insufficient-evidence query.
-- A comparison view with standard and adaptive result lists.
-- Result cards showing title, category, compact explanation, and rank movement.
-- An evidence drawer or expandable panel showing eligible events and their illustrative weights.
-- A status badge stating `Adaptive path` or `Standard fallback`.
-- A limitations section explaining that all records and events are synthetic.
+## 4. Viewport contract
 
-The selected query should be represented in the URL, for example `?query=shiraz`, so an article can link directly to an example. The page must remain useful if JavaScript is unavailable: the article and a default comparison should still render, while the interactive controls may be unavailable.
+- Desktop: the main demo surface is exactly `100vw` wide and `100dvh` tall. The document must not scroll.
+- Mobile: the main demo surface is exactly `100vw` wide and `200dvh` tall. The content uses an intentional vertical composition that can be read by vertical page movement.
+- Desktop places the two rankings side by side.
+- Mobile places standard ranking, adaptive ranking, and evidence in vertical order across the two viewport heights.
+- Support keyboard focus, visible focus states, live status updates, and `prefers-reduced-motion`.
 
-## 5. Fixture model
+## 5. Synthetic fixture model
 
-Keep fixtures in a checked-in, typed data file. The initial catalog should contain roughly 10–15 records across several coherent product groups. Each record needs:
+Keep fixtures in a checked-in typed data file. The catalog contains roughly 10–15 records across coherent product groups. Each record has:
 
 - Stable ID
 - Title
-- Description
-- Group/category
-- A demonstration document vector
+- Category
+- Demonstration document vector
 
-Each query event needs:
+Each query event has:
 
-- Query text
+- Query key
 - Document ID
 - Signal type, such as click or conversion
-- Signal strength used by the demonstration
-- Optional cohort or timestamp label if useful for explaining batch aggregation
+- Demonstration signal strength
+- Cohort label
 
-The fixture must state which queries qualify and why. Do not present that fixture rule as the real product rule.
+The fixture states which queries qualify and why. Never present the fixture rule as a real product rule.
 
 ## 6. Ranking behavior
 
-Implement pure TypeScript functions for:
+Pure TypeScript functions implement:
 
-1. Standard ranking: compare a query representation with document vectors.
-2. Evidence aggregation: group eligible query events by document and combine their illustrative signal weights.
-3. Adaptive representation: produce a weighted document-vector representation for qualified queries.
-4. Result ranking: score documents, sort deterministically, and expose rank movement.
-5. Fallback: use standard ranking when the fixture-defined evidence requirement is not met.
+1. Standard ranking from a query representation and document vectors.
+2. Evidence aggregation by query and document.
+3. A weighted adaptive document-vector representation for qualified queries.
+4. Deterministic result ranking with rank movement.
+5. Standard fallback when the fixture-defined evidence requirement is not met.
 
-Tie-breaking must be deterministic. The UI must expose enough intermediate data to explain the output without exposing implementation noise.
+The evidence panel must match the calculation used by the ranking code. Tie-breaking must be deterministic.
 
-## 7. Technical architecture
+## 7. Non-goals and claims boundary
 
-- Next.js App Router.
-- TypeScript with strict mode.
-- Server-rendered article shell and fixture data.
-- Small client component for query selection, URL state, comparison, and disclosure panels.
-- Pure calculation modules with unit tests.
-- No runtime embedding provider, API route, database, or authentication requirement.
+- Do not reimplement NeuralSearch or Adaptive Intent.
+- Do not claim synthetic ranking lift, relevance, causality, or production eligibility.
+- Do not establish production thresholds, weights, batch cadence, storage, or availability.
+- Do not build custom analytics ingestion, an external API, an authentication flow, or a live customer-data adapter. The shared folder-level SignalDock integration is limited to anonymous page reads and is not part of the demo's ranking behavior.
 
 ## 8. Acceptance criteria
 
-- A clean checkout installs and starts locally with documented commands.
-- Production build succeeds without environment variables.
-- At least one ambiguous query visibly changes ranking between the two paths.
-- At least one query visibly uses the standard fallback.
-- The evidence explanation matches the calculation used by the ranking code.
-- The page identifies all results as synthetic or illustrative.
-- The layout works at desktop and narrow viewport widths.
-- The primary flow is keyboard accessible and does not rely on color alone.
-- Tests cover evidence qualification, weighted representation, deterministic ordering, and fallback behavior.
-- No copy implies that the demo proves production performance or causality.
+- A clean checkout installs and builds without credentials.
+- The surface is `100vw × 100dvh` on desktop with no page scroll.
+- The surface is `100vw × 200dvh` on mobile with an intentional vertical composition readable through vertical page movement.
+- At least one query changes ranking between standard and adaptive paths.
+- At least one query visibly uses standard fallback.
+- Evidence values match the pure ranking calculation.
+- Synthetic data is identified without dominating the surface.
+- Query selection and evidence disclosure work by keyboard.
+- Tests cover qualification, weighted representation, deterministic ordering, and fallback.
