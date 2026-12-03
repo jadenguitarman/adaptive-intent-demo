@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { ConduitPageView } from "../components/SignalDockPageView";
+import { ConduitPageView } from "../components/ConduitPageView";
 
 export const metadata: Metadata = {
   title: "Adaptive Intent, made visible",
