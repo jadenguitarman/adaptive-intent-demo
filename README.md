@@ -21,7 +21,7 @@ All records, vectors, events, weights, and evidence thresholds are synthetic tea
 - Server-rendered default comparison with a small client interaction island.
 - Pure ranking and evidence functions in `lib/ranking.ts`.
 - Local typed fixtures in `lib/fixtures.ts`.
-- No credentials, APIs, analytics, database, or runtime model download.
+- No Algolia runtime credentials, Algolia API calls, database, or runtime model download; anonymous page views are sent to Conduit when configured.
 
 ## Working locally
 
@@ -33,3 +33,7 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+## Analytics and privacy
+
+The demo records anonymous page views in Conduit using `NEXT_PUBLIC_CONDUIT_APP_KEY`. This public key must be registered for the exact production origin, and the tracker respects browser Do Not Track. The ranking demo remains fully fixture-driven and sends no Algolia queries.

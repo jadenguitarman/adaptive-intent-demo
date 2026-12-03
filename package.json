@@ -11,10 +11,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fielddaylabs/signaldock-sdk": "1.0.2",
     "next": "15.5.9",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "@fielddaylabs/conduit-sdk": "file:vendor/conduit/fielddaylabs-conduit-sdk-0.1.1.tgz"
   },
   "devDependencies": {
     "@eslint/eslintrc": "3.3.1",
