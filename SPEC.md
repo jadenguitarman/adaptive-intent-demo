@@ -66,7 +66,7 @@ The evidence panel must match the calculation used by the ranking code. Tie-brea
 - Do not reimplement NeuralSearch or Adaptive Intent.
 - Do not claim synthetic ranking lift, relevance, causality, or production eligibility.
 - Do not establish production thresholds, weights, batch cadence, storage, or availability.
-- Do not build custom analytics ingestion, an external API, an authentication flow, or a live customer-data adapter. The shared folder-level SignalDock integration is limited to anonymous page reads and is not part of the demo's ranking behavior.
+- Do not build custom analytics ingestion, an external API, an authentication flow, or a live customer-data adapter. The shared Conduit integration is limited to anonymous page views and is not part of the demo's ranking behavior.
 
 ## 8. Acceptance criteria
 
